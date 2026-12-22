@@ -10,8 +10,6 @@
 .sga-alert-error { color:#8f1d25; background:#fdf0f0; border-color:#e5b6b8; }
 .sga-alert ul { padding-left:20px; margin-top:6px; }
 .sga-empty { text-align:center !important; padding:24px 10px !important; color:#666; }
-.sga-table .sga-time { white-space:nowrap; }
-.sga-table td { overflow-wrap:anywhere; }
 .sga-form .invalid-feedback { font-size:12px; color:#b42332; display:block; margin-top:5px; }
 .sga-form [aria-invalid="true"] { border-color:#b42332; }
 .sga-form .form-group .mini-note { margin-top:5px; }
@@ -20,3 +18,24 @@
 .sga-form .btn-group { justify-content:flex-end; }
 .sga-form .btn:focus-visible, .sga-actions .btn:focus-visible { outline:3px solid #4579a9; outline-offset:2px; }
 @media(max-width:650px) { .sga-toolbar { align-items:flex-start; } .sga-form .btn-group { justify-content:stretch; } }
+
+
+/* Actividad 3.3 - QA: evita que fechas, horas y estados queden partidos.
+   Se mantiene el diseño original y el desplazamiento se limita a cada tabla. */
+@media (min-width: 1100px) {
+    .container.sga-shell { max-width: 1280px; }
+}
+.sga-main .table-wrap { max-width: 100%; overflow-x: auto; }
+.sga-main .table-wrap:focus-visible { outline: 2px solid #1f4e79; outline-offset: 3px; }
+.sga-main .table.sga-table { min-width: 900px; }
+.sga-main .table.sga-table td { overflow-wrap: break-word; word-break: normal; }
+.sga-main .table.sga-table td.sga-time,
+.sga-main .table.sga-table td.sga-date,
+.sga-main .table.sga-table td.sga-state {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.sga-main .table.sga-table td.sga-time { min-width: 64px; }
+.sga-main .table.sga-table td.sga-date { min-width: 108px; }
+.sga-main .table.sga-table td.sga-state { min-width: 100px; }
