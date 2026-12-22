@@ -1,0 +1,38 @@
+/* Actividad 1.3 - Complementos de la plantilla maestra.
+   El archivo estilos.css original se conserva sin modificaciones. */
+.container.sga-shell { max-width: 1160px; }
+.sga-banner { padding-bottom: 16px; border-bottom: 2px solid #1f4e79; margin-bottom: 20px; }
+.sga-banner .system-name { margin-bottom: 5px; }
+.sga-brand { color: #1f4e79; font-size: 21px; }
+.sga-layout { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 24px; align-items: start; }
+.sga-sidebar { background: #f7f9fa; border: 1px solid #dee5e9; border-radius: 6px; padding: 16px 12px; }
+.sga-sidebar h3 { color: #1f4e79; font-size: 15px; margin: 0 8px 13px; }
+.sga-sidebar ul { list-style: none; display: grid; gap: 5px; }
+.sga-sidebar a { display: block; text-decoration: none; padding: 11px 12px; border-radius: 4px; color: #333; font-size: 14px; font-weight: 600; }
+.sga-sidebar a:hover { background: #eaf0f5; color: #1f4e79; }
+.sga-sidebar a.is-active { background: #1f4e79; color: white; }
+.sga-sidebar a:focus-visible, .card-link:focus-visible { outline: 3px solid #1f4e79; outline-offset: 3px; }
+.sga-sidebar .nav-group { font-size: 12px; color: #666; font-weight: 600; margin: 18px 8px 5px; }
+.sga-main { min-width: 0; }
+.sga-main .header { margin-bottom: 18px; }
+.sga-main .header p { margin-top: 5px; line-height: 1.5; }
+.sga-main .panel > .section-title:first-child { margin-top: 0; }
+.sga-main .panel p { line-height: 1.5; }
+.sga-main .panel .card-grid { margin-top: 15px; }
+.sga-main .table td { white-space: normal; }
+.sga-main .section-title { line-height: 1.3; }
+.sga-main .table th { white-space: nowrap; }
+.sga-main .mini-note { max-width: 68ch; }
+.sga-page[hidden] { display: none !important; }
+@media (max-width: 850px) {
+    .sga-layout { grid-template-columns: 184px minmax(0, 1fr); gap: 16px; }
+    .sga-main .card-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+    .sga-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .sga-sidebar { padding: 12px; }
+    .sga-sidebar ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sga-sidebar .nav-group { margin-top: 12px; }
+    .sga-banner .topline { align-items: flex-start; }
+    .sga-main .panel { padding: 14px; }
+}
