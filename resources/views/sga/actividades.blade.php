@@ -1,20 +1,41 @@
 @extends('sga.layouts.app')
 
-@section('title', 'Actividades escolares')
-@section('description', 'Consulta de actividades y su estado.')
+@section('title', 'CU14 · Actividades escolares')
+@section('description', 'Asigne actividades, responsables y fechas límite.')
 
 @section('content')
 <section class="panel">
-    <h3 class="section-title">Actividades registradas</h3>
+    <div class="sga-toolbar">
+        <h3 class="section-title">Registros guardados</h3>
+        <a class="btn btn-primary" href="{{ route('sga-prototipo.actividades.create') }}">Nueva actividad</a>
+    </div>
     <div class="table-wrap">
-        <table class="table">
-            <thead><tr><th scope="col">Actividad</th><th scope="col">Responsable</th><th scope="col">Fecha</th><th scope="col">Estado</th></tr></thead>
+        <table class="table sga-table">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Actividad</th><th scope="col">Descripción</th><th scope="col">Responsable</th><th scope="col">Fecha límite</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
             <tbody>
-                <tr><td>Revisión de planificación</td><td>Coordinación académica</td><td>12/01/2027</td><td><span class="badge badge-warning">Pendiente</span></td></tr>
-<tr><td>Jornada de lectura</td><td>Docentes</td><td>19/01/2027</td><td><span class="badge badge-warning">Planificada</span></td></tr>
+                @forelse($registros as $registro)
+                    <tr>
+                        <td>{{ $registro->evento?->nombre ?? 'Sin evento' }}</td>
+<td>{{ $registro->nombre }}</td>
+<td>{{ $registro->descripcion }}</td>
+<td>{{ $registro->responsable }}</td>
+<td>{{ $registro->fecha_limite }}</td>
+<td>{{ $registro->estado }}</td>
+                        <td><div class="sga-actions">
+                            <a class="btn btn-outline" href="{{ route('sga-prototipo.actividades.edit', $registro) }}">Editar</a>
+                            <form method="POST" action="{{ route('sga-prototipo.actividades.destroy', $registro) }}" onsubmit="return confirm('¿Eliminar este registro?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger">Eliminar</button>
+                            </form>
+                        </div></td>
+                    </tr>
+                @empty
+                    <tr><td class="sga-empty" colspan="7">No hay registros. Utilice el botón de registro para agregar uno.</td></tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-    <p class="mini-note">Datos de ejemplo para comprobar la plantilla visual. Las operaciones de registro, modificación y eliminación requieren la integración del CRUD.</p>
+    <p class="mini-note">Datos guardados en la base SQLite local de pruebas.</p>
 </section>
 @endsection

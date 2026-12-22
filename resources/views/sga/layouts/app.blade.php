@@ -1,5 +1,5 @@
 {{-- Universidad Nacional de Loja | Programación Web --}}
-{{-- SGA Fiscal | Actividad 1.3 | Paul Alexander Castillo Villacis --}}
+{{-- SGA Fiscal | Actividades 1.3 y 2.4 | Paul Alexander Castillo Villacis --}}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +8,7 @@
     <title>@yield('title', 'Inicio') | SGA Fiscales</title>
     <link rel="stylesheet" href="{{ asset('css/sga-fiscal/estilos.css') }}">
     <link rel="stylesheet" href="{{ asset('css/sga-fiscal/plantilla.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sga-fiscal/crud.css') }}">
     @stack('styles')
 </head>
 <body>
@@ -28,6 +29,19 @@
                     <h2>@yield('title')</h2>
                     <p>@yield('description')</p>
                 </header>
+                @if(session('success'))
+                    <div class="sga-alert sga-alert-success" role="status">{{ session('success') }}</div>
+                @endif
+                @if($errors->any())
+                    <div class="sga-alert sga-alert-error" role="alert">
+                        <strong>Revise los siguientes datos:</strong>
+                        <ul>
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 @yield('content')
             </main>
         </div>

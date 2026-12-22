@@ -1,21 +1,43 @@
 @extends('sga.layouts.app')
 
 @section('title', 'CU20 · Horarios de clases')
-@section('description', 'Consulta de la planificación semanal de clases.')
+@section('description', 'Administre los bloques de clase de lunes a viernes.')
 
 @section('content')
 <section class="panel">
-    <h3 class="section-title">Horarios registrados</h3>
+    <div class="sga-toolbar">
+        <h3 class="section-title">Registros guardados</h3>
+        <a class="btn btn-primary" href="{{ route('sga-prototipo.horarios.create') }}">Nuevo horario</a>
+    </div>
     <div class="table-wrap">
-        <table class="table">
-            <thead><tr><th scope="col">Día</th><th scope="col">Curso</th><th scope="col">Asignatura</th><th scope="col">Hora</th></tr></thead>
+        <table class="table sga-table">
+            <thead><tr><th scope="col">Horario lectivo</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Lunes</th><th scope="col">Martes</th><th scope="col">Miércoles</th><th scope="col">Jueves</th><th scope="col">Viernes</th><th scope="col">Acciones</th></tr></thead>
             <tbody>
-                <tr><td>Lunes</td><td>8.º EGB A</td><td>Matemática</td><td>07:00–08:00</td></tr>
-<tr><td>Martes</td><td>9.º EGB A</td><td>Lengua y Literatura</td><td>08:00–09:00</td></tr>
-<tr><td>Miércoles</td><td>10.º EGB A</td><td>Ciencias Naturales</td><td>09:00–10:00</td></tr>
+                @forelse($registros as $registro)
+                    <tr>
+                        <td>{{ $registro->horario_lectivo }}</td>
+<td class="sga-time">{{ substr($registro->hora_inicio, 0, 5) }}</td>
+<td class="sga-time">{{ substr($registro->hora_fin, 0, 5) }}</td>
+<td>{{ $registro->lunes }}</td>
+<td>{{ $registro->martes }}</td>
+<td>{{ $registro->miercoles }}</td>
+<td>{{ $registro->jueves }}</td>
+<td>{{ $registro->viernes }}</td>
+                        <td><div class="sga-actions">
+                            <a class="btn btn-outline" href="{{ route('sga-prototipo.horarios.edit', $registro) }}">Editar</a>
+                            <form method="POST" action="{{ route('sga-prototipo.horarios.destroy', $registro) }}" onsubmit="return confirm('¿Eliminar este registro?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger">Eliminar</button>
+                            </form>
+                        </div></td>
+                    </tr>
+                @empty
+                    <tr><td class="sga-empty" colspan="9">No hay registros. Utilice el botón de registro para agregar uno.</td></tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-    <p class="mini-note">Datos de ejemplo para comprobar la plantilla visual. Las operaciones de registro, modificación y eliminación requieren la integración del CRUD.</p>
+    <p class="mini-note">Datos guardados en la base SQLite local de pruebas.</p>
 </section>
 @endsection

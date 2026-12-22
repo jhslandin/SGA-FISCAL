@@ -1,20 +1,42 @@
 @extends('sga.layouts.app')
 
-@section('title', 'Eventos institucionales')
-@section('description', 'Consulta de los eventos programados por la institución.')
+@section('title', 'CU13 · Eventos institucionales')
+@section('description', 'Organice los eventos institucionales.')
 
 @section('content')
 <section class="panel">
-    <h3 class="section-title">Eventos programados</h3>
+    <div class="sga-toolbar">
+        <h3 class="section-title">Registros guardados</h3>
+        <a class="btn btn-primary" href="{{ route('sga-prototipo.eventos.create') }}">Nuevo evento</a>
+    </div>
     <div class="table-wrap">
-        <table class="table">
-            <thead><tr><th scope="col">Evento</th><th scope="col">Fecha</th><th scope="col">Lugar</th><th scope="col">Estado</th></tr></thead>
+        <table class="table sga-table">
+            <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th scope="col">Descripción</th><th scope="col">Fecha inicio</th><th scope="col">Fecha fin</th><th scope="col">Lugar</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
             <tbody>
-                <tr><td>Reunión de representantes</td><td>15/01/2027</td><td>Auditorio</td><td><span class="badge badge-warning">Programado</span></td></tr>
-<tr><td>Casa abierta</td><td>22/01/2027</td><td>Patio central</td><td><span class="badge badge-warning">Programado</span></td></tr>
+                @forelse($registros as $registro)
+                    <tr>
+                        <td>{{ $registro->codigo }}</td>
+<td>{{ $registro->nombre }}</td>
+<td>{{ $registro->descripcion }}</td>
+<td>{{ $registro->fecha_inicio }}</td>
+<td>{{ $registro->fecha_fin }}</td>
+<td>{{ $registro->lugar }}</td>
+<td>{{ $registro->estado }}</td>
+                        <td><div class="sga-actions">
+                            <a class="btn btn-outline" href="{{ route('sga-prototipo.eventos.edit', $registro) }}">Editar</a>
+                            <form method="POST" action="{{ route('sga-prototipo.eventos.destroy', $registro) }}" onsubmit="return confirm('¿Eliminar este evento? Las actividades asociadas quedarán sin evento.');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger">Eliminar</button>
+                            </form>
+                        </div></td>
+                    </tr>
+                @empty
+                    <tr><td class="sga-empty" colspan="8">No hay registros. Utilice el botón de registro para agregar uno.</td></tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-    <p class="mini-note">Datos de ejemplo para comprobar la plantilla visual. Las operaciones de registro, modificación y eliminación requieren la integración del CRUD.</p>
+    <p class="mini-note">Datos guardados en la base SQLite local de pruebas.</p>
 </section>
 @endsection
