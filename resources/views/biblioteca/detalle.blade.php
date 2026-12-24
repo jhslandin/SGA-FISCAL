@@ -1,0 +1,2 @@
+@extends('biblioteca.layout')
+@section('content')<h2>{{ $title }} · Detalle</h2><table class="table"><tbody>@foreach($fields as $key=>$field)<tr><th>{{ $field[0] }}</th><td>{{ $record->{$key} ?? '—' }}</td></tr>@endforeach</tbody></table><div class="btn-group"><a class="btn btn-secondary" href="{{ route('biblioteca.'.$slug.'.index') }}">Volver</a><a class="btn btn-primary" href="{{ route('biblioteca.'.$slug.'.edit',$record->getKey()) }}">Editar</a></div>@endsection
