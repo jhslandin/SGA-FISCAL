@@ -1,0 +1,7 @@
+﻿ID,Área,Incidencia,Acción correctiva,Estado,Verificación
+QA-001,Rutas,Archivo biblioteca.php ausente,Incorporar archivo de rutas; verificar 22 rutas,Corregido según captura,php artisan route:list --path=biblioteca
+QA-002,Configuración,Conexión MySQL no configurada,Usar mysql en minúsculas y limpiar configuración,Corregido según Tinker,php artisan config:clear
+QA-003,BD local,1049: base desconocida,Verificar nombre y servidor; usar copia local autorizada si corresponde,Pendiente de verificar,php artisan db:show
+QA-004,BD remota,1045: acceso denegado,Solicitar al administrador autorización de origen y validar credenciales,Pendiente; bloqueante,DB::connection()->getPdo();
+QA-005,Catálogo,HTTP 500 al consultar catálogo,Resolver autenticación antes de modificar consulta; verificar columnas,Pendiente; bloqueante,Abrir /biblioteca/catalogo
+QA-006,Servidor,ERR_CONNECTION_REFUSED,Iniciar servidor y mantener terminal abierta,Recuperación observada,php artisan serve

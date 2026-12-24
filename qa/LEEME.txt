@@ -1,0 +1,1 @@
+Copiar únicamente la carpeta qa a la raíz del proyecto. Abrir index.html en Chrome. Ejecutar las verificaciones desde la terminal del proyecto. No se incluyen cambios automáticos al código ni a la BD. Registrar resultados reales antes del cierre.
