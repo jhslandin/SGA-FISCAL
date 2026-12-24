@@ -1,0 +1,160 @@
+﻿Tabla,Campo,Tipo y restricciones,Fuente,Estado
+actividades_evento,id,SERIAL PRIMARY KEY,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+actividades_evento,evento_id,BIGINT UNSIGNED NULL,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+actividades_evento,nombre,VARCHAR(100) NOT NULL,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+actividades_evento,descripcion,VARCHAR(255) NOT NULL,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+actividades_evento,responsable,VARCHAR(100) NOT NULL,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+actividades_evento,fecha_limite,DATE NOT NULL,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+actividades_evento,estado,VARCHAR(30) NOT NULL,pc03_actividades_evento.sql,DDL histórico; pendiente cotejo
+calificaciones,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+calificaciones,id_estudiante,INT UNSIGNED NOT NULL,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+calificaciones,curso,VARCHAR(30) NOT NULL,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+calificaciones,asignatura,VARCHAR(100) NOT NULL,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+calificaciones,periodo,VARCHAR(50) NOT NULL,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+calificaciones,nota,"DECIMAL(4,2) UNSIGNED NOT NULL",pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+calificaciones,observacion,TEXT,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,id,SERIAL PRIMARY KEY,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,codigo,VARCHAR(10) NOT NULL UNIQUE,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,estudiante_id,BIGINT UNSIGNED NOT NULL,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,tipo_caso,VARCHAR(50) NOT NULL,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,descripcion,TEXT NOT NULL,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,fecha_registro,DATE NOT NULL,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+casos_estudiantiles,estado,VARCHAR(30) NOT NULL,pc03_casos_estudiantiles.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,codigo,VARCHAR(20) NOT NULL UNIQUE,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,titulo,VARCHAR(200) NOT NULL,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,autor,VARCHAR(150) NOT NULL,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,categoria,VARCHAR(50) NOT NULL,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,editorial,VARCHAR(100),pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,anio,SMALLINT UNSIGNED,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,cantidad,INT UNSIGNED NOT NULL,pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+catalogo_bibliografico,ubicacion,VARCHAR(100),pc03_catalogo_bibliografico.sql,DDL histórico; pendiente cotejo
+certificado,id,SERIAL PRIMARY KEY,pc03_Verificar asistencia académica(1).sql,DDL histórico; pendiente cotejo
+certificado,id_estudiante,BIGINT UNSIGNED NOT NULL,pc03_Verificar asistencia académica(1).sql,DDL histórico; pendiente cotejo
+certificado,tipo_certificado,VARCHAR(50) NOT NULL,pc03_Verificar asistencia académica(1).sql,DDL histórico; pendiente cotejo
+certificado,codigo_verificacion,VARCHAR(100) NOT NULL,pc03_Verificar asistencia académica(1).sql,DDL histórico; pendiente cotejo
+certificado,fecha_emision,DATE NOT NULL,pc03_Verificar asistencia académica(1).sql,DDL histórico; pendiente cotejo
+certificado,estado,VARCHAR(30) NOT NULL,pc03_Verificar asistencia académica(1).sql,DDL histórico; pendiente cotejo
+cu18_asistencia,id,SERIAL PRIMARY KEY,pco3_registro_de_asistencia.sql,DDL histórico; pendiente cotejo
+cu18_asistencia,numero,SMALLINT NOT NULL,pco3_registro_de_asistencia.sql,DDL histórico; pendiente cotejo
+cu18_asistencia,fecha,DATE NOT NULL,pco3_registro_de_asistencia.sql,DDL histórico; pendiente cotejo
+cu18_asistencia,curso_paralelo,VARCHAR(50) NOT NULL,pco3_registro_de_asistencia.sql,DDL histórico; pendiente cotejo
+cu18_asistencia,estudiante,VARCHAR(100) NOT NULL,pco3_registro_de_asistencia.sql,DDL histórico; pendiente cotejo
+cu18_asistencia,estado_asistencia,"ENUM('Presente', 'Ausente', 'Atraso') NOT NULL",pco3_registro_de_asistencia.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,id,SERIAL PRIMARY KEY,pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,estudiante,VARCHAR(100) NOT NULL,pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,curso_paralelo,VARCHAR(50) NOT NULL,pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,asignatura,VARCHAR(100) NOT NULL,pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,parcial_1,"DECIMAL(4,2) NOT NULL",pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,parcial_2,"DECIMAL(4,2) NOT NULL",pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,examen,"DECIMAL(4,2) NOT NULL",pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,promedio,"DECIMAL(4,2) NOT NULL",pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu19_calificaciones,estado,"ENUM('Aprobado', 'En Supletorio') NOT NULL",pco3_calificaciones.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,id,SERIAL PRIMARY KEY,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,horario_lectivo,VARCHAR(100) NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,hora_inicio,TIME NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,hora_fin,TIME NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,lunes,VARCHAR(100) NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,martes,VARCHAR(100) NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,miercoles,VARCHAR(100) NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,jueves,VARCHAR(100) NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu20_horario_clases,viernes,VARCHAR(100) NOT NULL,pc03_horario.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,id,SERIAL PRIMARY KEY,pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,representante,VARCHAR(100) NOT NULL,pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,estudiante_representado,VARCHAR(100) NOT NULL,pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,curso,VARCHAR(50) NOT NULL,pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,materia,VARCHAR(100) NOT NULL,pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,nota_final,"DECIMAL(4,2) NOT NULL",pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,asistencia,"DECIMAL(5,2) NOT NULL",pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cu21_notas_representado,observaciones_estado,VARCHAR(100) NOT NULL,pco3_visualizar_nota_del _representado.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,id_cuestionario,INT AUTO_INCREMENT PRIMARY KEY,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,id_estudiante,INT NOT NULL,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,id_usuario_aplica,INT NULL,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,fecha_aplicacion,DATE NOT NULL,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,instrumento,VARCHAR(150) NOT NULL,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,respuestas,JSON,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,resultado,TEXT,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+cuestionario_inclusion,observaciones,TEXT,pc03_cuestionario_inclusion.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,id_equipo,INT AUTO_INCREMENT PRIMARY KEY,pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,nombre,VARCHAR(150) NOT NULL,pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,laboratorio,"ENUM('Biologia','Quimica','Fisica','Computacion','Otro') NOT NULL",pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,codigo_placa,VARCHAR(60) UNIQUE,pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,descripcion,TEXT,pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,marca,VARCHAR(80),pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,modelo,VARCHAR(80),pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,fecha_adquisicion,DATE,pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,stock,INT UNSIGNED NOT NULL DEFAULT 1,pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,estado_fisico,"ENUM('Bueno','Regular','Malo','Fuera de servicio') NOT NULL DEFAULT 'Bueno'",pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+equipo_laboratorio,ubicacion,VARCHAR(120),pc03_equipo_laboratorio.sql,DDL histórico; pendiente cotejo
+estudiantes,id_estudiante,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+estudiantes,codigo,VARCHAR(20) NOT NULL UNIQUE,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+estudiantes,nombres,VARCHAR(100) NOT NULL,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+estudiantes,apellidos,VARCHAR(100) NOT NULL,pc03_ingresar_calificaciones.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,id,SERIAL PRIMARY KEY,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,codigo,VARCHAR(10) NOT NULL UNIQUE,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,nombre,VARCHAR(100) NOT NULL,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,descripcion,VARCHAR(255) NOT NULL,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,fecha_inicio,DATE NOT NULL,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,fecha_fin,DATE NOT NULL,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,lugar,VARCHAR(100) NOT NULL,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+eventos_institucionales,estado,VARCHAR(30) NOT NULL,pc03_eventos_institucionales.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,id_mantenimiento,INT AUTO_INCREMENT PRIMARY KEY,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,id_equipo,INT NOT NULL,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,id_usuario_responsable,INT NULL,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,tipo,"ENUM('Preventivo','Correctivo') NOT NULL",pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,fecha_mantenimiento,DATE NOT NULL,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,diagnostico,TEXT NOT NULL,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,trabajo_realizado,TEXT,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,estado_operativo,"ENUM('Operativo','Operativo con observaciones','Fuera de servicio') NOT NULL",pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+mantenimiento_equipo,observaciones,TEXT,pc03_mantenimiento_equipo.sql,DDL histórico; pendiente cotejo
+matricula,id,SERIAL PRIMARY KEY,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+matricula,id_estudiante,BIGINT UNSIGNED NOT NULL,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+matricula,id_representante,BIGINT UNSIGNED NOT NULL,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+matricula,id_curso_paralelo,BIGINT UNSIGNED NOT NULL,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+matricula,id_periodo_lectivo,BIGINT UNSIGNED NOT NULL,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+matricula,fecha_matricula,DATE NOT NULL,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+matricula,estado,VARCHAR(30) NOT NULL,pc03_Registrar matrículas.sql,DDL histórico; pendiente cotejo
+pc03_administradores,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_administradores.sql,DDL histórico; pendiente cotejo
+pc03_administradores,usuario,CHAR(50) NOT NULL,pc03_administradores.sql,DDL histórico; pendiente cotejo
+pc03_administradores,nivel_acceso,VARCHAR(30) NOT NULL,pc03_administradores.sql,DDL histórico; pendiente cotejo
+pc03_administradores,estado,VARCHAR(20) NOT NULL,pc03_administradores.sql,DDL histórico; pendiente cotejo
+pc03_rectores,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_rectores.sql,DDL histórico; pendiente cotejo
+pc03_rectores,usuario,CHAR(50) NOT NULL,pc03_rectores.sql,DDL histórico; pendiente cotejo
+pc03_rectores,nombre,VARCHAR(100) NOT NULL,pc03_rectores.sql,DDL histórico; pendiente cotejo
+pc03_rectores,estado,VARCHAR(20) NOT NULL,pc03_rectores.sql,DDL histórico; pendiente cotejo
+pc03_secretarios,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_secretarios.sql,DDL histórico; pendiente cotejo
+pc03_secretarios,usuario,CHAR(50) NOT NULL,pc03_secretarios.sql,DDL histórico; pendiente cotejo
+pc03_secretarios,nombre,VARCHAR(100) NOT NULL,pc03_secretarios.sql,DDL histórico; pendiente cotejo
+pc03_secretarios,estado,VARCHAR(20) NOT NULL,pc03_secretarios.sql,DDL histórico; pendiente cotejo
+pc03_usuarios,usuario,CHAR(50) NOT NULL PRIMARY KEY,pc03_usuarios.sql,DDL histórico; pendiente cotejo
+pc03_usuarios,clave,VARCHAR(255) NOT NULL,pc03_usuarios.sql,DDL histórico; pendiente cotejo
+pc03_vicerrectores,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_vicerrectores.sql,DDL histórico; pendiente cotejo
+pc03_vicerrectores,usuario,CHAR(50) NOT NULL,pc03_vicerrectores.sql,DDL histórico; pendiente cotejo
+pc03_vicerrectores,nombre,VARCHAR(100) NOT NULL,pc03_vicerrectores.sql,DDL histórico; pendiente cotejo
+pc03_vicerrectores,estado,VARCHAR(20) NOT NULL,pc03_vicerrectores.sql,DDL histórico; pendiente cotejo
+recursos_digitales,id,INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,codigo,VARCHAR(20) NOT NULL UNIQUE,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,titulo,VARCHAR(200) NOT NULL,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,tipo,VARCHAR(50) NOT NULL,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,area,VARCHAR(100) NOT NULL,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,enlace,VARCHAR(2048) NOT NULL,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,descripcion,TEXT,pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recursos_digitales,estado,"ENUM('Publicado', 'Borrador') NOT NULL",pc03_recursos_digitales.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,id_recurso,INT AUTO_INCREMENT PRIMARY KEY,pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,titulo,VARCHAR(200) NOT NULL,pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,autor,VARCHAR(150),pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,editorial,VARCHAR(120),pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,anio_publicacion,YEAR,pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,tipo,"ENUM('Libro fisico','Recurso digital','Guia','PDF','Enlace') NOT NULL",pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,codigo_inventario,VARCHAR(50) UNIQUE,pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,ubicacion_estante,VARCHAR(100),pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,cantidad_total,INT UNSIGNED DEFAULT 0,pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,cantidad_disponible,INT UNSIGNED DEFAULT 0,pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,url_recurso,VARCHAR(500),pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+recurso_bibliografico,estado,"ENUM('Disponible','Prestado','No disponible') NOT NULL DEFAULT 'Disponible'",pc03_recurso_bibliografico.sql,DDL histórico; pendiente cotejo
+seguimiento_casos,id,SERIAL PRIMARY KEY,pc03_seguimiento_casos.sql,DDL histórico; pendiente cotejo
+seguimiento_casos,caso_id,BIGINT UNSIGNED NOT NULL,pc03_seguimiento_casos.sql,DDL histórico; pendiente cotejo
+seguimiento_casos,fecha_seguimiento,DATE NOT NULL,pc03_seguimiento_casos.sql,DDL histórico; pendiente cotejo
+seguimiento_casos,accion_realizada,TEXT NOT NULL,pc03_seguimiento_casos.sql,DDL histórico; pendiente cotejo
+seguimiento_casos,estado_nuevo,VARCHAR(30) NOT NULL,pc03_seguimiento_casos.sql,DDL histórico; pendiente cotejo
+seguimiento_casos,observaciones,VARCHAR(255) NULL,pc03_seguimiento_casos.sql,DDL histórico; pendiente cotejo
